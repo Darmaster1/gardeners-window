@@ -1,0 +1,271 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  THE GARDENER'S WINDOW — Design System
+  All colors HSL. Muted, clay-like palette with hidden electric accents.
+*/
+
+@layer base {
+  :root {
+    /* Daylight palette — clay, moss, dust */
+    --background: 38 22% 88%;
+    --foreground: 28 18% 18%;
+
+    --sky: 42 28% 82%;
+    --sky-deep: 32 20% 70%;
+
+    --moss: 92 18% 38%;
+    --moss-deep: 100 22% 24%;
+    --moss-light: 86 24% 56%;
+
+    --clay: 24 30% 58%;
+    --clay-deep: 22 28% 38%;
+    --clay-warm: 18 38% 48%;
+
+    --lavender: 268 22% 64%;
+    --lavender-dust: 274 18% 78%;
+
+    --tulip-rose: 352 52% 62%;
+    --tulip-coral: 14 62% 60%;
+    --tulip-butter: 42 72% 70%;
+    --tulip-plum: 320 32% 44%;
+
+    --wood: 26 32% 30%;
+    --wood-dark: 22 28% 18%;
+    --wood-light: 30 28% 46%;
+
+    --paper: 38 38% 90%;
+    --ink: 28 30% 20%;
+
+    /* Hidden "Other" — only revealed in special states */
+    --other-purple: 282 90% 56%;
+    --other-neon: 96 88% 58%;
+    --other-button: 46 92% 60%;
+
+    --grain-opacity: 0.18;
+
+    /* shadcn tokens — mapped to our world */
+    --card: 38 30% 92%;
+    --card-foreground: 28 18% 18%;
+    --popover: 38 30% 92%;
+    --popover-foreground: 28 18% 18%;
+    --primary: 100 22% 24%;
+    --primary-foreground: 38 38% 92%;
+    --secondary: 24 30% 58%;
+    --secondary-foreground: 28 18% 18%;
+    --muted: 38 18% 78%;
+    --muted-foreground: 28 14% 38%;
+    --accent: 268 22% 64%;
+    --accent-foreground: 28 18% 18%;
+    --destructive: 0 62% 48%;
+    --destructive-foreground: 38 38% 92%;
+    --border: 28 20% 70%;
+    --input: 28 20% 70%;
+    --ring: 100 22% 24%;
+    --radius: 0.5rem;
+
+    --sidebar-background: 38 22% 88%;
+    --sidebar-foreground: 28 18% 18%;
+    --sidebar-primary: 100 22% 24%;
+    --sidebar-primary-foreground: 38 38% 92%;
+    --sidebar-accent: 38 18% 78%;
+    --sidebar-accent-foreground: 28 18% 18%;
+    --sidebar-border: 28 20% 70%;
+    --sidebar-ring: 100 22% 24%;
+  }
+
+  /* Night mode — applied by JS based on system time */
+  .is-night {
+    --background: 232 28% 12%;
+    --foreground: 220 22% 78%;
+    --sky: 232 32% 14%;
+    --sky-deep: 240 38% 8%;
+    --moss: 142 18% 22%;
+    --moss-deep: 150 26% 12%;
+    --moss-light: 130 18% 32%;
+    --clay: 24 18% 28%;
+    --clay-deep: 22 22% 18%;
+    --lavender: 258 28% 38%;
+    --lavender-dust: 260 22% 48%;
+    --tulip-rose: 352 32% 38%;
+    --tulip-coral: 14 38% 38%;
+    --tulip-butter: 42 42% 48%;
+    --paper: 220 22% 78%;
+    --grain-opacity: 0.28;
+  }
+
+  /* Other-world — when the door is open */
+  .is-other {
+    --background: 282 30% 8%;
+    --sky: 282 40% 10%;
+    --sky-deep: 274 50% 6%;
+    --moss: 96 32% 22%;
+    --moss-deep: 100 40% 12%;
+    --grain-opacity: 0.32;
+  }
+
+  /* Bloom state — after the key has been used */
+  .is-bloom {
+    --moss: 96 28% 44%;
+    --moss-light: 90 34% 60%;
+    --tulip-rose: 348 64% 68%;
+    --tulip-coral: 12 72% 64%;
+    --tulip-butter: 44 84% 72%;
+    --tulip-plum: 318 42% 52%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Cormorant Garamond', serif;
+    cursor: default;
+  }
+
+  body {
+    transition: background-color 1.2s ease;
+  }
+}
+
+@layer utilities {
+  .font-cursive { font-family: 'Homemade Apple', cursive; }
+  .font-display { font-family: 'IM Fell English SC', serif; }
+  .font-serif-soft { font-family: 'Cormorant Garamond', serif; }
+
+  /* Painterly grain — generated SVG, no asset needed */
+  .grain-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: var(--grain-opacity);
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.18  0 0 0 0 0.14  0 0 0 0.7 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  .frost-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 20% 30%, hsl(220 40% 90% / 0.18), transparent 40%),
+      radial-gradient(ellipse at 80% 70%, hsl(220 40% 90% / 0.14), transparent 50%),
+      linear-gradient(180deg, hsl(220 40% 95% / 0.06), hsl(220 40% 95% / 0.12));
+    backdrop-filter: blur(0.6px);
+  }
+
+  .vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 50%, hsl(0 0% 0% / 0.45) 100%);
+  }
+
+  /* Wooden plank texture using layered gradients */
+  .wood-grain {
+    background:
+      repeating-linear-gradient(
+        90deg,
+        hsl(var(--wood-dark) / 0.0) 0px,
+        hsl(var(--wood-dark) / 0.18) 2px,
+        hsl(var(--wood-dark) / 0.0) 5px,
+        hsl(var(--wood-dark) / 0.12) 9px
+      ),
+      linear-gradient(180deg, hsl(var(--wood-light)), hsl(var(--wood)) 60%, hsl(var(--wood-dark)));
+  }
+  .wood-grain-v {
+    background:
+      repeating-linear-gradient(
+        0deg,
+        hsl(var(--wood-dark) / 0.0) 0px,
+        hsl(var(--wood-dark) / 0.18) 2px,
+        hsl(var(--wood-dark) / 0.0) 5px,
+        hsl(var(--wood-dark) / 0.12) 9px
+      ),
+      linear-gradient(90deg, hsl(var(--wood-light)), hsl(var(--wood)) 60%, hsl(var(--wood-dark)));
+  }
+}
+
+/* ----- Animations ----- */
+@keyframes sway-soft {
+  0%, 100% { transform: rotate(-2deg); }
+  50%      { transform: rotate(2deg); }
+}
+@keyframes sway-strong {
+  0%, 100% { transform: rotate(-4deg) translateY(0); }
+  50%      { transform: rotate(4deg) translateY(-2px); }
+}
+@keyframes breathe {
+  0%, 100% { transform: scaleY(1) scaleX(1); }
+  50%      { transform: scaleY(1.04) scaleX(1.02); }
+}
+@keyframes wag {
+  0%, 100% { transform: rotate(-30deg); }
+  50%      { transform: rotate(30deg); }
+}
+@keyframes drift-up {
+  0%   { transform: translateY(0) rotate(0); opacity: 1; }
+  100% { transform: translateY(-160px) rotate(60deg); opacity: 0; }
+}
+@keyframes petal-fall {
+  0%   { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--dx, 20px), 220px) rotate(380deg); opacity: 0; }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  20%      { transform: rotate(-8deg); }
+  40%      { transform: rotate(7deg); }
+  60%      { transform: rotate(-5deg); }
+  80%      { transform: rotate(3deg); }
+}
+@keyframes glow-pulse {
+  0%, 100% { filter: drop-shadow(0 0 4px hsl(var(--tulip-butter) / 0.6)); }
+  50%      { filter: drop-shadow(0 0 18px hsl(var(--other-button) / 0.95)); }
+}
+@keyframes door-creak {
+  0%   { transform: perspective(400px) rotateY(0deg); }
+  100% { transform: perspective(400px) rotateY(-55deg); }
+}
+@keyframes shadow-pass {
+  0%   { transform: translateX(-30%) scaleY(1); opacity: 0; }
+  10%  { opacity: 0.55; }
+  90%  { opacity: 0.55; }
+  100% { transform: translateX(130%) scaleY(1); opacity: 0; }
+}
+@keyframes scatter {
+  0%   { transform: translate(0, 0); opacity: 1; }
+  100% { transform: translate(var(--sx, 80px), var(--sy, -40px)); opacity: 0; }
+}
+@keyframes ghost-fade {
+  0%   { opacity: 0; transform: translateY(20px); }
+  30%  { opacity: 0.55; transform: translateY(0); }
+  70%  { opacity: 0.45; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-20px); }
+}
+@keyframes letter-open {
+  0%   { transform: scale(0.4) rotate(-6deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+@keyframes ink-bloom {
+  0%   { transform: translate(-50%, 0) scale(0.2); opacity: 0; }
+  20%  { opacity: 1; }
+  100% { transform: translate(-50%, -260px) scale(1); opacity: 0; }
+}
+
+.animate-sway-soft   { animation: sway-soft 5s ease-in-out infinite; transform-origin: bottom center; }
+.animate-sway-strong { animation: sway-strong 4s ease-in-out infinite; transform-origin: bottom center; }
+.animate-breathe     { animation: breathe 3.6s ease-in-out infinite; transform-origin: bottom center; }
+.animate-wag         { animation: wag 0.4s ease-in-out infinite; transform-origin: left center; }
+.animate-wiggle      { animation: wiggle 0.6s ease-in-out; }
+.animate-glow-pulse  { animation: glow-pulse 1.6s ease-in-out infinite; }
+.animate-shadow-pass { animation: shadow-pass 6s linear forwards; }
+.animate-ghost-fade  { animation: ghost-fade 3.5s ease-in-out forwards; }
+.animate-letter-open { animation: letter-open 0.5s cubic-bezier(.2,.9,.3,1.2) forwards; }
